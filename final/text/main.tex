@@ -22,7 +22,6 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
 \usepackage{longtable}
-\usepackage{pdflscape}
 
 \usepackage{geometry}
 \geometry{
@@ -229,13 +228,36 @@
 \end{enumerate}
 
 \clearpage
-\section*{Приложение}
+% физически альбомные страницы: размеры листа, полей и текстового блока заданы явно,
+% все длины восстанавливаются в конце группы
+\begingroup
+\makeatletter
+\pdfpagewidth=297mm
+\pdfpageheight=210mm
+\setlength{\hoffset}{0pt}%
+\setlength{\voffset}{0pt}%
+\setlength{\oddsidemargin}{-5.4mm}%
+\setlength{\evensidemargin}{-5.4mm}%
+\setlength{\topmargin}{-9.4mm}%
+\setlength{\headheight}{0pt}%
+\setlength{\headsep}{0pt}%
+\setlength{\footskip}{0pt}%
+\setlength{\textwidth}{257mm}%
+\setlength{\textheight}{164mm}%
+% колонка уже открыта со старой высотой: цель страницы надо обновить явно
+\setlength{\@colht}{\textheight}%
+\setlength{\@colroom}{\textheight}%
+\setlength{\vsize}{\textheight}%
+\makeatother
+\pagestyle{empty}%
+% пробные проходы longtable меряют шапку по внешней ширине страницы при верном результате
+% предупреждения о ширине в этой группе подавлены
+\setlength{\hfuzz}{180pt}%
 
 \subsection*{А. Словарь переменных и решений}
 
 \noindent Приведены все клинические и служебные переменные исходной таблицы, вычисленная доза за фракцию, исход и оставленные радиомические признаки первичной опухоли (16 из 107) с числом исключённых признаков, которые каждый из них заменяет. Признаки лимфоузлов исключены целиком: число узлов приведено как переменная исходной таблицы с решением об исключении, а 107 радиомических признаков лимфоузлов в словаре не приводятся. Пропуски указаны после исправления значений во всей таблице (298 пациентов) и в аналитической когорте (140 пациентов). Момент доступности дан относительно применения модели после утверждения плана лечения.
 
-\begin{landscape}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.15}
@@ -254,34 +276,41 @@
 \endlastfoot
 \input{dictionary_rows.tex}
 \end{longtable}
-\end{landscape}
-
 \clearpage
+\endgroup
+\pdfpagewidth=210mm
+\pdfpageheight=297mm
+% колонка портретных страниц открылась при альбомной высоте: обновляем цель
+\makeatletter
+\setlength{\@colht}{\textheight}%
+\setlength{\@colroom}{\textheight}%
+\setlength{\vsize}{\textheight}%
+\makeatother
+
 \subsection*{Б. Однофакторный анализ: категориальные признаки}
 
-\begin{table}[htbp]
-  \centering
-  \small
+\captionof{table}{Связь категориальных признаков с локальным рецидивом в пуле выбора модели ($n=105$, 9 рецидивов): число пациентов каждой группы и коэффициент V Крамера. Пропуск признака образует группу «нет данных».}
+\label{tab:univ-cat}
+\begin{center}
+  \footnotesize
   \setlength{\tabcolsep}{5pt}
-  \caption{Связь категориальных признаков с локальным рецидивом в пуле выбора модели ($n=105$, 9 рецидивов): число пациентов каждой группы и коэффициент V Крамера. Пропуск признака образует группу «нет данных».}
-  \label{tab:univ-cat}
-  \begin{tabular}{p{3.2cm}p{3.4cm}ccc}
+  \begin{tabular}{p{3.0cm}p{3.8cm}ccc}
     \toprule
     Признак & Группа & Без рецидива & С рецидивом & V Крамера \\
     \midrule
     \input{univariate_cat_rows.tex}\\
     \bottomrule
   \end{tabular}
-\end{table}
+\end{center}
 
+\clearpage
 \subsection*{В. Однофакторный анализ: количественные признаки}
 
-\begin{table}[htbp]
-  \centering
+\captionof{table}{Связь количественных признаков с локальным рецидивом в пуле выбора модели ($n=105$): отношение шансов (OR) на один межквартильный размах из однофакторной логистической регрессии с 95\%-м доверительным интервалом, упорядочено по силе связи max(OR,~1/OR). Указаны пациенты с известным значением признака.}
+\label{tab:univ-quant}
+\begin{center}
   \small
   \setlength{\tabcolsep}{4pt}
-  \caption{Связь количественных признаков с локальным рецидивом в пуле выбора модели ($n=105$): отношение шансов (OR) на один межквартильный размах из однофакторной логистической регрессии с 95\%-м доверительным интервалом, упорядочено по силе связи max(OR,~1/OR). Указаны пациенты с известным значением признака.}
-  \label{tab:univ-quant}
   \begin{tabular}{p{4.0cm}cccccc}
     \toprule
     Признак & Пациентов & С рецидивом & OR на МКР & 95\% ДИ & Сила связи \\
@@ -289,7 +318,7 @@
     \input{univariate_quant_rows.tex}\\
     \bottomrule
   \end{tabular}
-\end{table}
+\end{center}
 
 \printbibliography[heading=bibintoc, title={Литература}]
 
