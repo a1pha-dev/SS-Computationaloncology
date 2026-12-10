@@ -1,4 +1,4 @@
-Patient_ID,Target_local_recurrence
+Patient_ID,Local_tumor_recurrence
 14,0.8387
 16,0.0296
 18,0.643
@@ -157,3 +157,10 @@ Patient_ID,Target_local_recurrence
 311,0.8325
 314,0.0406
 315,0.6201
+211,0.0857
+221,0.0857
+239,0.0857
+242,0.0857
+262,0.0857
+271,0.0857
+299,0.0857
