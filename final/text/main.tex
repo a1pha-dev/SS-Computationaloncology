@@ -102,7 +102,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.86\linewidth]{fig/target_distribution.png}
+  \includegraphics[width=0.86\linewidth]{fig/target_distribution.pdf}
   \caption{Число пациентов с рецидивом и без рецидива в каждой выборке. Тестовая выборка отложена до итоговой оценки.}
   \label{fig:target}
 \end{figure}
@@ -133,7 +133,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\linewidth]{fig/univariate.png}
+  \includegraphics[width=0.98\linewidth]{fig/univariate.pdf}
   \caption{Сильнейшие связи признаков с локальным рецидивом в пуле выбора модели ($n=105$): коэффициент V Крамера для категориальных признаков и сила связи max(OR,~1/OR) на один межквартильный размах для количественных.}
   \label{fig:univariate}
 \end{figure}
@@ -162,7 +162,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.82\linewidth]{fig/confusion_matrices.png}
+  \includegraphics[width=0.82\linewidth]{fig/confusion_matrices.pdf}
   \caption{Матрицы ошибок на валидационной выборке ($n=21$): строки --- фактический класс, столбцы --- предсказанный. Ни одна модель не предсказала ни одного рецидива.}
   \label{fig:confusion}
 \end{figure}
@@ -193,7 +193,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.86\linewidth]{fig/cv_metrics.png}
+  \includegraphics[width=0.86\linewidth]{fig/cv_metrics.pdf}
   \caption{Средние значения и стандартные отклонения метрик логистической регрессии по 50 блокам кросс-валидации в сравнении с постоянным прогнозом.}
   \label{fig:cv}
 \end{figure}
@@ -204,7 +204,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.9\linewidth]{fig/test_evaluation.png}
+  \includegraphics[width=0.9\linewidth]{fig/test_evaluation.pdf}
   \caption{Итоговая оценка на отложенной тестовой выборке ($n=35$, 3 рецидива): ROC-кривая и матрица ошибок логистической регрессии, переобученной на пуле выбора модели.}
   \label{fig:test}
 \end{figure}
