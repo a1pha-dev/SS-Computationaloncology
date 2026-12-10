@@ -12,3 +12,5 @@ pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics.git@8ed579383b44806
 jupyterlab==4.6.4
 ipykernel==7.3.0
 nbconvert==7.17.1
+imbalanced-learn==0.14.2
+shap==0.54.1
