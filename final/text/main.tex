@@ -292,6 +292,9 @@
 \setlength{\headsep}{0pt}%
 \setlength{\footskip}{0pt}%
 \setlength{\textwidth}{257mm}%
+% \hsize остался от портретной колонки: без него абзац набирается узким
+\setlength{\hsize}{\textwidth}%
+\setlength{\linewidth}{\textwidth}%
 \setlength{\textheight}{172mm}%
 % колонка уже открыта со старой высотой: цель страницы надо обновить явно
 \setlength{\@colht}{\textheight}%
