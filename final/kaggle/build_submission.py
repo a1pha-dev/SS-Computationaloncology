@@ -4,10 +4,10 @@
 
 Пайплайн один в один повторяет лучшую модель исследования из final/practice.ipynb:
 логистическая регрессия LogisticRegression(C=0.1, class_weight="balanced", max_iter=2000)
-с подготовкой признаков внутри sklearn Pipeline. Финальное обучение — на ВСЕХ 140
-размеченных пациентах (train 105 + test 35 из аналитической таблицы, объединены),
-параметры подготовки пересчитываются на этих 140. Предсказания — для 158 тестовых
-пациентов с извлечёнными признаками (w3/dataset.csv, Fold == "Test").
+с подготовкой признаков внутри sklearn Pipeline. Финальное обучение: на всех 140
+размеченных пациентах аналитической таблицы, параметры подготовки пересчитываются
+на этих 140. Предсказания: для 158 тестовых пациентов с извлечёнными признаками
+(w3/dataset.csv, Fold == "Test").
 
 Запуск из папки final/kaggle:  ../.venv/bin/python build_submission.py
 """
@@ -159,26 +159,26 @@ print(f"тестовые пациенты: {len(test_rows)}; нет в выбо�
 
 # ------------------------------------- 7. предсказание и запись сабмита ----
 # Скорер требует все 165 ID из Sample_submission. Семи пациентам без маски GTVp
-# (признаков нет) присваивается базовая частота рецидива обучающей выборки —
-# прогноз «без информации»; на балл этих пациентов он не влияет, AUC для группы
-# с одинаковым значением решается случайным порядком.
+# (признаков нет) присваивается базовая частота рецидива обучающей выборки,
+# прогноз «без информации». Их фиксированные значения участвуют в ранжировании
+# наравне с предсказаниями модели.
 proba = final_fitted.predict_proba(test_rows[features])[:, 1]
-base_rate = round(float(y_all.mean()), 6)
-proba_by_id = dict(zip(test_rows["Patient_ID"].astype(int), np.round(proba, 6)))
+base_rate = round(float(y_all.mean()), 4)
+proba_by_id = dict(zip(test_rows["Patient_ID"].astype(int), np.round(proba, 4)))
 submission = pd.DataFrame({
     "Patient_ID": test_ids_raw.astype(int),
     "Local_tumor_recurrence": [proba_by_id.get(int(pid), base_rate) for pid in test_ids_raw],
 })
-submission.to_csv(OUT, index=False, float_format="%.6f")
+submission.to_csv(OUT, index=False, float_format="%.4f")
 
 top = submission.sort_values("Local_tumor_recurrence", ascending=False).head(5)
 print(f"\nсабмит: {OUT}")
 print(f"строк: {len(submission)} (158 модель + {len(missing_ids)} базовая частота {base_rate}); "
       f"вероятность рецидива: "
-      f"мин {submission['Local_tumor_recurrence'].min():.6f}, "
-      f"медиана {submission['Local_tumor_recurrence'].median():.6f}, "
-      f"макс {submission['Local_tumor_recurrence'].max():.6f}; "
+      f"мин {submission['Local_tumor_recurrence'].min():.4f}, "
+      f"медиана {submission['Local_tumor_recurrence'].median():.4f}, "
+      f"макс {submission['Local_tumor_recurrence'].max():.4f}; "
       f">0.5: {(submission['Local_tumor_recurrence'] > 0.5).sum()}")
 print("топ-5 риска:")
 for _, row in top.iterrows():
-    print(f"  Patient_ID {int(row['Patient_ID'])}: {row['Local_tumor_recurrence']:.6f}")
+    print(f"  Patient_ID {int(row['Patient_ID'])}: {row['Local_tumor_recurrence']:.4f}")
