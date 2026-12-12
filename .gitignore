@@ -13,5 +13,4 @@
 *.fdb_latexmk
 *.run.xml
 *.synctex.gz
-CLAUDE.md
 *.toc
