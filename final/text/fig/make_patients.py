@@ -11,10 +11,15 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+from matplotlib import font_manager
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import SimpleITK as sitk
+
+_LM = "/usr/local/texlive/2025/texmf-dist/fonts/opentype/public/cm-unicode/cmunrm.otf"
+font_manager.fontManager.addfont(_LM)           # Computer Modern Unicode (кириллица есть)
+plt.rcParams["font.family"] = "CMU Serif"
 
 HERE = Path(__file__).resolve().parent          # final/text/fig
 FINAL = HERE.parent.parent                      # final
