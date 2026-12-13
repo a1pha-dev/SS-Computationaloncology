@@ -37,7 +37,7 @@ _norec = [i for i in _ids if i in _labeled
 PATIENTS = sorted(_rec + _norec)                # два с рецидивом и два без
 WW, WL = 400.0, 40.0                            # ширина и уровень окна HU
 
-fig, axes = plt.subplots(1, len(PATIENTS), figsize=(13.6, 3.7))
+fig, axes = plt.subplots(1, len(PATIENTS), figsize=(12.4, 3.5))
 for ax, pid in zip(axes, PATIENTS):
     folder = RAW / f"Case_{pid}"
     ct = sitk.GetArrayFromImage(sitk.ReadImage(str(folder / "CT.nii.gz")))
@@ -52,7 +52,7 @@ for ax, pid in zip(axes, PATIENTS):
         ax.contour(n, levels=[0.5], colors="#17becf", linewidths=1.4)
     fold = "обучающая" if pid in set(analytic["Patient_ID"]) else "тестовая"
     rec = int(analytic.loc[analytic["Patient_ID"] == pid, "Target_local_recurrence"].iloc[0])
-    ax.set_title(f"Пациент {pid}, {fold}\nисход: {'рецидив' if rec == 1 else 'без рецидива'}", fontsize=10)
+    ax.set_title(f"Пациент {pid}, {fold}\nисход: {'рецидив' if rec == 1 else 'без рецидива'}", fontsize=13)
     ax.set_axis_off()
 fig.tight_layout(pad=0.4)
 fig.savefig(HERE / "patients.png", dpi=200, bbox_inches="tight")
