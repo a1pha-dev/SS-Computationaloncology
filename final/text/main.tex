@@ -41,9 +41,17 @@
 
 \newcommand{\mydate}{Декабрь, 2026}
 \newcommand{\myauthor}{В. Алексеев, С. Зинина, И. Коновалов, В. Горбатенко, А. Соколова}
+\newcommand{\mytitleshort}{Прогнозирование локального рецидива рака ротоглотки}
 
 \fancyhf{}
 \fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.~#1}{}}
+\fancyhead[L]{\hspace{-15pt}\includegraphics[width=0.3\linewidth]{fig/cu_logo.png}}
+\fancyhead[R]{\ifodd\value{page}%
+  {\small\mytitleshort\\}\small\itshape\leftmark%
+\else
+  {\small\mydate\\}\small\itshape\myauthor%
+\fi}
 \pagestyle{fancy}
 
 \fancypagestyle{firstpage}{
