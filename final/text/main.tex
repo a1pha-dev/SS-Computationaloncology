@@ -46,12 +46,14 @@
 \fancyhf{}
 \fancyfoot[C]{\thepage}
 \renewcommand{\sectionmark}[1]{\markboth{\thesection.~#1}{}}
-\fancyhead[L]{\hspace{-15pt}\includegraphics[width=0.3\linewidth]{fig/cu_logo.png}}
-\fancyhead[R]{\ifodd\value{page}%
+\newlength{\logoheight}
+\settoheight{\logoheight}{\includegraphics[width=0.3\textwidth]{fig/cu_logo.png}}
+\fancyhead[L]{\parbox[c][\logoheight][c]{\dimexpr0.3\textwidth-15pt\relax}{\hspace{-15pt}\includegraphics[width=0.3\textwidth]{fig/cu_logo.png}}}
+\fancyhead[R]{\parbox[c][\logoheight][c]{\dimexpr0.7\textwidth-10pt\relax}{\raggedleft\ifodd\value{page}%
   {\small\mytitleshort\\}\small\itshape\leftmark%
 \else
   {\small\mydate\\}\small\itshape\myauthor%
-\fi}
+\fi}}
 \pagestyle{fancy}
 
 \fancypagestyle{firstpage}{
