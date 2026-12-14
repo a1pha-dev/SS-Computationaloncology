@@ -34,7 +34,6 @@
 }
 \setlength{\parindent}{0pt}
 \emergencystretch=2em
-% плавающие страницы только для рисунка, заполняющего страницу: иначе рисунок уезжает на почти пустую страницу
 \renewcommand{\floatpagefraction}{0.8}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\textfraction}{0.07}
@@ -287,35 +286,12 @@
 Дальнейшая работа требует объединённых многоцентровых когорт с большим числом событий и проверки на независимых когортах, а не на частях одного набора. Пока надёжным ориентиром остаётся постоянный прогноз «нет рецидива», и ни одна из рассмотренных моделей не дала причин заменить его.
 
 \clearpage
-% физически альбомные страницы: размеры листа, полей и текстового блока заданы явно,
-% все длины восстанавливаются в конце группы
 \begingroup
 \makeatletter
 \pdfpagewidth=297mm
 \pdfpageheight=210mm
-\setlength{\hoffset}{0pt}%
-\setlength{\voffset}{0pt}%
-\setlength{\oddsidemargin}{-5.4mm}%
-\setlength{\evensidemargin}{-5.4mm}%
-\setlength{\topmargin}{-9.4mm}%
-\setlength{\headheight}{0pt}%
-\setlength{\headsep}{0pt}%
-\setlength{\footskip}{0pt}%
-\setlength{\textwidth}{257mm}%
-% \hsize остался от портретной колонки: без него абзац набирается узким
-\setlength{\hsize}{\textwidth}%
-\setlength{\linewidth}{\textwidth}%
-\setlength{\textheight}{172mm}%
-% колонка уже открыта со старой высотой: цель страницы надо обновить явно
-\setlength{\@colht}{\textheight}%
-\setlength{\@colroom}{\textheight}%
-\setlength{\vsize}{\textheight}%
-\makeatother
-\pagestyle{empty}%
-% пробные проходы longtable меряют шапку по внешней ширине страницы при верном результате
-% предупреждения о ширине в этой группе подавлены
-\setlength{\hfuzz}{262pt}%
-
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}\setlength{\oddsidemargin}{-5.4mm}\setlength{\evensidemargin}{-5.4mm}\setlength{\topmargin}{-9.4mm}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}\setlength{\footskip}{0pt}\setlength{\textwidth}{257mm}\setlength{\hsize}{\textwidth}\setlength{\linewidth}{\textwidth}\setlength{\textheight}{172mm}\setlength{\@colht}{\textheight}\setlength{\@colroom}{\textheight}\setlength{\vsize}{\textheight}\makeatother
+\pagestyle{empty}\setlength{\hfuzz}{262pt}
 \subsection*{А. Словарь переменных и решений}
 
 \noindent Приведены все клинические и служебные переменные исходной таблицы, вычисленная доза за фракцию, исход и оставленные радиомические признаки первичной опухоли (16 из 107) с числом исключённых признаков, которые каждый из них заменяет. Признаки лимфоузлов исключены целиком: число узлов приведено как переменная исходной таблицы с решением об исключении, а 107 радиомических признаков лимфоузлов в словаре не приводятся. Пропуски указаны после исправления значений во всей таблице (298 пациентов) и в аналитической когорте (140 пациентов). Момент доступности дан относительно применения модели после утверждения плана лечения.
@@ -342,12 +318,8 @@
 \endgroup
 \pdfpagewidth=210mm
 \pdfpageheight=297mm
-% колонка портретных страниц открылась при альбомной высоте: обновляем цель
 \makeatletter
-\setlength{\@colht}{\textheight}%
-\setlength{\@colroom}{\textheight}%
-\setlength{\vsize}{\textheight}%
-\makeatother
+\setlength{\@colht}{\textheight}\setlength{\@colroom}{\textheight}\setlength{\vsize}{\textheight}\makeatother
 
 \subsection*{Б. Однофакторный анализ: категориальные признаки}
 
